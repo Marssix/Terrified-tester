@@ -1,0 +1,19 @@
+{
+  "name": "terrified-tester",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Testibotti She Sells Seashellsin äänipelin testaamiseen.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node --env-file=.env src/index.js",
+    "deploy-commands": "node --env-file=.env src/deploy-commands.js"
+  },
+  "dependencies": {
+    "@discordjs/voice": "^0.19.2",
+    "discord.js": "^14.28.1",
+    "opusscript": "^0.0.8"
+  }
+}

@@ -5,21 +5,19 @@
 These Terms of Service apply to your use of the Discord bot **Terrified Tester** ("the bot", "the service"). By using the bot, you agree to these terms and to the [Privacy Policy](PRIVACY.md). If you do not agree, do not use the bot.
 
 ## 1. What the bot is
-Terrified Tester is the **test version** of the entertainment game bot [She Sells Seashells](https://github.com/Marssix/She-sells-seashells). Players try to sell made-up products to fictional buyers played by an AI.
-- **Everything is fiction.** The buyers are AI characters, not real people. No real money changes hands, and no real products or services are sold, bought or promised.
-- **Points, offers and "deals" have no monetary value.** They cannot be exchanged for money or goods.
-- The bot is a free hobby project.
-- **It is a test version.** It is used to try out new and unfinished features. It may contain bugs, behave differently from She Sells Seashells, restart often or be offline for long periods. Test statistics may be reset at any time.
+Terrified Tester is a free hobby **test tool** for the entertainment game bot [She Sells Seashells](https://github.com/Marssix/She-sells-seashells). It joins a voice channel, starts a She Sells Seashells voice game and plays audio files as the seller's sales pitch.
 - It is intended for the operator's test servers and invited testers.
+- It may contain bugs, restart often or be offline for long periods.
+- The games it starts are fiction, like all She Sells Seashells games: no real money, products or deals are involved, and points have no monetary value.
 
-## 2. Spirit of the game
-The game is about humor and creativity. The "sales skills" you practice belong in the game: **do not use the bot to practice scamming or pressuring real people.**
+## 2. Audio files
+You are responsible for the audio files you ask the bot to play. Only use audio that you have the right to use. **Do not play recordings of other people's voices without their permission**, and do not include personal information. Played audio is processed by She Sells Seashells like a player's speech, as described in the [Privacy Policy](PRIVACY.md).
 
 ## 3. Acceptable use
 When using the bot, you agree to follow [Discord's Terms of Service](https://discord.com/terms), [Discord's Community Guidelines](https://discord.com/guidelines) and the rules of the server you are on.
 
 You must not:
-- enter your own or anyone else's personal information into the game, such as real names, addresses, phone numbers, passwords or payment details
+- put your own or anyone else's personal information into the game or into audio files, such as real names, addresses, phone numbers, passwords or payment details
 - use the bot for harassment, hate speech, creating illegal content or hurting others
 - try to make the AI produce harmful or inappropriate content, or try to bypass its safeguards for that purpose
 - deliberately overload the bot (for example, with automated messages), try to break into it or disrupt how it works
