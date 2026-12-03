@@ -24,9 +24,10 @@ Discord ei anna bottien käyttää toisten bottien slash-komentoja. Siksi pääb
    ```
    DISCORD_TOKEN=...
    DISCORD_CLIENT_ID=...
-   DISCORD_GUILD_ID=...
+   DISCORD_GUILD_ID=
    GAME_BOT_ID=<She Sells Seashellsin käyttäjä-ID>
    ```
+   Kun `DISCORD_GUILD_ID` on tyhjä, `/testi` rekisteröidään kaikille palvelimille, joille botti on kutsuttu. Palvelimen ID rajaa komennon vain sille palvelimelle.
 3. `npm install`, `npm run deploy-commands` ja `npm start`.
 
 Bugiraportit: [Issues](https://github.com/Marssix/Terrified-tester/issues)
