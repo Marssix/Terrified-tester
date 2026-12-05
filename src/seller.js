@@ -10,7 +10,8 @@ const MODEL = process.env.SELLER_MODEL || "claude-opus-5-5";
 /** Mallit, jotka tukevat palvelinpuolen varamallia kieltäytymisen varalle. */
 const FALLBACK_MODELS = ["claude-fable-5-2", "claude-fable-5-1", "claude-opus-5-5", "claude-opus-5", "claude-sonnet-5-5"];
 
-const client = new Anthropic();
+/** Luodaan vasta ensimmäisellä vuorolla, jotta moduulin voi testata ilman API-avainta. */
+let client = null;
 
 const SellerTurn = z.object({
   toiminto: z
@@ -53,6 +54,7 @@ export async function nextSellerTurn(game, transcript, offer) {
       ? `Ostajan kärsivällisyys loppui. Viimeinen tarjous on ${offer.eur} euroa: hyväksy tai hylkää.`
       : `Ostajalla on voimassa oleva tarjous: ${offer.eur} euroa. Voit hyväksyä sen tai jatkaa tinkimistä.`
     : "Ostajalla ei ole voimassa olevaa tarjousta.";
+  client ??= new Anthropic();
   const response = await client.beta.messages.parse({
     model: MODEL,
     max_tokens: 4000,
@@ -69,7 +71,14 @@ export async function nextSellerTurn(game, transcript, offer) {
   if (response.stop_reason === "refusal" || !response.parsed_output) {
     throw new Error(`Myyjä ei saanut vastausta (stop_reason=${response.stop_reason}).`);
   }
-  const turn = response.parsed_output;
+  return correctTurn(response.parsed_output, offer);
+}
+
+/**
+ * Korjaa siirron, jota peli ei hyväksyisi: tyhjä puhe saa oletuslauseen, hylkäys vaatii viimeisen tarjouksen
+ * ja hyväksyntä voimassa olevan tarjouksen. Muuten myyjä puhuu.
+ */
+export function correctTurn(turn, offer) {
   if (turn.toiminto === "puhu" && !turn.puhe.trim()) return { toiminto: "puhu", puhe: "No mitäs tykkäät?" };
   if (turn.toiminto === "hylkää" && !offer?.final) return { toiminto: "puhu", puhe: turn.puhe || "Mietitään vielä." };
   if (turn.toiminto === "hyväksy" && !offer) return { toiminto: "puhu", puhe: turn.puhe || "Mitä tarjoat?" };

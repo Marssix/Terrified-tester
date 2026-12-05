@@ -36,3 +36,10 @@ Discord ei anna bottien käyttää toisten bottien slash-komentoja. Siksi pääb
 4. `npm install`, `npm run deploy-commands` ja `npm start`.
 
 Bugiraportit: [Issues](https://github.com/Marssix/Terrified-tester/issues)
+
+## Testit ja speksit
+- `npm test`: yksikkötestit (Noden sisäänrakennettu `node:test`, kansio `test/`). Ne kattavat peliketjun viestien tulkinnan (`src/thread.js`) ja tekoälymyyjän siirtojen korjauksen (`src/seller.js`), eivätkä tarvitse Discordia eikä API-avainta.
+- [`openspec/specs/`](openspec/specs/): botin käytös vaatimuksina ja skenaarioina ([OpenSpec](https://github.com/Fission-AI/OpenSpec)). Säännöt: [`openspec/config.yaml`](openspec/config.yaml).
+- `npm run spec:validate`: tarkistaa speksit. OpenSpec kerää nimettömiä käyttötilastoja; ne saa pois ympäristömuuttujalla `OPENSPEC_TELEMETRY=0`.
+
+Pääbotin viestimuodot tulevat She Sells Seashellsin tiedostosta `src/bot/ui.ts`. Jos ne muuttuvat, päivitä `src/thread.js` ja sen testit.

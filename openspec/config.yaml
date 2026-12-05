@@ -1,0 +1,36 @@
+schema: spec-driven
+
+# Projektin säännöt, jotka jokaisen agentin ja kehittäjän pitää tietää.
+context: |
+  Language: fi
+  All artifacts must be written in fi.
+  Kirjoita speksit, ehdotukset ja tehtävät suomeksi. Vaatimuksen normatiivinen avainsana kirjoitetaan
+  englanniksi isoin kirjaimin (MUST, MUST NOT, SHALL), jotta openspec validate --strict tunnistaa sen.
+
+  Projekti: Terrified Tester, Discord-testibotti She Sells Seashells -pelille (repo Marssix/She-sells-seashells).
+  Botit eivät voi käyttää toisten bottien slash-komentoja eikä nappeja, joten testibotti ohjaa pääbottia
+  tekstiviesteillä !kauppa soita|aloita|lopeta|hyväksy|hylkää. Pääbotin TESTER_BOT_IDS pitää sisältää tämän botin ID.
+  Viestimuodot (ostajan repliikki, 💰/⌛-tarjous, tilaviestin upotus, "Ketju arkistoidaan") tulevat pääbotista:
+  jos pääbotin src/bot/ui.ts muuttuu, päivitä src/thread.js ja sen testit.
+
+  Arkkitehtuuri: src/index.js (Discord, ääni, keskustelun kulku), src/seller.js (tekoälymyyjä, Claude),
+  src/thread.js (peliketjun viestien tulkinta, puhtaat funktiot), src/commands.js (/testi).
+  Puhesynteesi käyttää pääbotin paikallista puhepalvelua (SPEECH_URL, oletus 127.0.0.1:5005).
+
+  Tietosuoja ja turvallisuus (ehdottomia):
+  - Muiden ääntä ei nauhoiteta, pureta eikä tallenneta: botti käyttää vain pääbotin "puhuu"-signaalia.
+  - Liitetyt äänitiedostot ja syntetisoitu puhe poistetaan heti soiton jälkeen.
+  - Lokeihin ei kirjoiteta puhuttua eikä kirjoitettua tekstiä.
+  - Message Content -oikeutta käytetään vain omien testipeliketjujen lukemiseen.
+  - Salaisuudet (.env, token, API-avain) eivät koskaan päädy gitiin, lokeihin eikä keskusteluun.
+  - Tietosuojaa koskeva muutos päivitetään tiedostoon PRIVACY.md.
+
+  Kehitys: Node 22+, JavaScript (ESM), discord.js 14, @discordjs/voice, @anthropic-ai/sdk, zod.
+  Testit: npm test (node:test, kansio test/). Commitit ja pushit tehdään vain, kun ylläpitäjä pyytää.
+
+rules:
+  specs:
+    - Jokaisella vaatimuksella on vähintään yksi WHEN/THEN-skenaario.
+  tasks:
+    - Uudelle tulkinta- tai päätöslogiikalle tehdään yksikkötesti kansioon test/.
+    - Viimeinen tehtävä on aina npm test ja openspec validate --all --strict.

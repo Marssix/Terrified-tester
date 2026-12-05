@@ -29,6 +29,7 @@ import {
 } from "@discordjs/voice";
 import { ChannelType, Client, Events, GatewayIntentBits, MessageFlags } from "discord.js";
 import { nextSellerTurn } from "./seller.js";
+import { parseGameBotText, parseStatusEmbed } from "./thread.js";
 
 const { DISCORD_TOKEN, GAME_BOT_ID } = process.env;
 const SPEECH_URL = process.env.SPEECH_URL || "http://127.0.0.1:5005";
@@ -217,12 +218,6 @@ async function onSoita(interaction) {
 
 // ---------- Tekoälykeskustelu ----------
 
-/** Euromäärä pääbotin muodossa "1 234,5 €". */
-function parseEur(text) {
-  const m = /([\d\s .,]+)\s*€/.exec(text);
-  return m ? Number(m[1].replace(/[\s .]/g, "").replace(",", ".")) : null;
-}
-
 /** Peliketju luodaan aloitusviestistä, joten sen ID on aloitusviestin ID. */
 async function findThread(answer) {
   for (let i = 0; i < 20; i++) {
@@ -233,17 +228,10 @@ async function findThread(answer) {
   throw new Error("Peliketjua ei löytynyt.");
 }
 
-/** Lukee pelin tiedot pääbotin tilaviestistä (upotus, jossa on kenttä "🎁 Myytävä tuote"). */
+/** Päivittää pelin tiedot pääbotin tilaviestistä. */
 function readStatusEmbed(convo, message) {
-  const embed = message.embeds.find((e) => e.fields.some((f) => f.name.includes("Myytävä tuote")));
-  if (!embed) return;
-  const product = embed.fields.find((f) => f.name.includes("Myytävä tuote"));
-  const [, description] = product.value.split("\n");
-  if (description) convo.game.productDescription = description.trim();
-  const lines = (embed.description ?? "").split("\n");
-  if (lines[0] && !lines[0].includes("Vihje:")) convo.game.buyerIntro = lines[0].trim();
-  const hintMatch = /Vihje:\s*(.+?)\*?$/.exec(lines.find((l) => l.includes("Vihje:")) ?? "");
-  if (hintMatch) convo.game.weaknessHint = hintMatch[1].trim();
+  const found = parseStatusEmbed(message.embeds);
+  if (found) Object.assign(convo.game, found);
 }
 
 /** Käsittelee yhden peliketjun viestin. Palauttaa true, jos ostaja sanoi jotain (myyjän vuoro). */
@@ -255,16 +243,14 @@ function readThreadMessage(convo, message) {
     return false;
   }
   readStatusEmbed(convo, message);
-  const text = message.content;
-  if (text.includes("Ketju arkistoidaan")) {
+  const parsed = parseGameBotText(message.content, convo.game.buyer);
+  if (parsed.ended) {
     void endConversation(convo, "Kauppa päättyi.");
     return false;
   }
-  if (text.startsWith("💰")) convo.offer = { eur: parseEur(text), final: false };
-  if (text.startsWith("⌛")) convo.offer = { eur: parseEur(text), final: true };
-  const line = /^\S+ \*\*(.+?):\*\* ([\s\S]+)$/.exec(text);
-  if (line && line[1] === convo.game.buyer) {
-    convo.transcript.push({ who: "ostaja", text: line[2].trim() });
+  if (parsed.offer) convo.offer = parsed.offer;
+  if (parsed.buyerLine) {
+    convo.transcript.push({ who: "ostaja", text: parsed.buyerLine });
     return true;
   }
   return false;

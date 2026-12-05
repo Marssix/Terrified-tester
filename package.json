@@ -9,7 +9,9 @@
   },
   "scripts": {
     "start": "node --env-file=.env src/index.js",
-    "deploy-commands": "node --env-file=.env src/deploy-commands.js"
+    "deploy-commands": "node --env-file=.env src/deploy-commands.js",
+    "test": "node --test",
+    "spec:validate": "npx --yes @fission-ai/openspec@2.3.0 validate --all --strict"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.17.0",
