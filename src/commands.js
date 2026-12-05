@@ -19,6 +19,17 @@ export const testiCommand = new SlashCommandBuilder()
   )
   .addSubcommand((sub) =>
     sub
+      .setName("keskustele")
+      .setDescription("Käy kokonainen kauppa: tekoälymyyjä kuuntelee ostajaa ja vastaa ääneen.")
+      .addStringOption((o) =>
+        o
+          .setName("ostaja")
+          .setDescription("Ostaja (oletus: satunnainen)")
+          .addChoices(...BUYERS.map((b) => ({ name: b[0].toUpperCase() + b.slice(1), value: b }))),
+      ),
+  )
+  .addSubcommand((sub) =>
+    sub
       .setName("puhu")
       .setDescription("Soita uusi äänitiedosto käynnissä olevassa pelissä.")
       .addAttachmentOption((o) => o.setName("tiedosto").setDescription("Soitettava äänitiedosto (oletus: audio/oletus.ogg)")),
